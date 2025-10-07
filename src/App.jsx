@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import "./App.css";
 
 
@@ -7,12 +7,15 @@ const letters = "abcdefghijklmnopqrstuvwxyz";
 const numbers = "0123456789";
 const symbols = "!@#$%^&*()-_=+[]{}|;:'\\,.<>?/`~";
 
-  const [fullName, setFullName] = useState("")
+  const [description, setDescription] = useState("")
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
-  const [specialization, setSpecialization] = useState("")
-  const [expirience, setExpricience] = useState("")
-  const [description, setDescription] = useState("")
+
+
+  const specializationRef = useRef()
+  const expirienceRef = useRef()
+  const fullNameRef = useRef()
+
 
 const isUserNameValid = useMemo(() => {
   const charsValid = username.split("").every(char => letters.includes(char.toLocaleLowerCase()) || numbers.includes(char))
@@ -34,6 +37,9 @@ const isDescriptionValid = useMemo(() => {
 
   const handleSubmit = (e => {
     e.preventDefault()
+    const fullName = fullNameRef.current.value
+    const expirience = expirienceRef.current.value
+    const specialization = specializationRef.current.value
     if(
 !fullName.trim() ||
 !username.trim() ||
@@ -65,11 +71,14 @@ const isDescriptionValid = useMemo(() => {
       <div>
         <h1>Web Develooper Form</h1>
         <form onSubmit={handleSubmit}>
+
+
           <label htmlFor="">Nome completo</label>
+
+
           <input type="text"
             placeholder="Inserisci nome e cognome"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
+        ref={fullNameRef}
           />
           <label htmlFor="">Username</label>
           <input type="text"
@@ -95,14 +104,9 @@ const isDescriptionValid = useMemo(() => {
             </p>
           )}
           <label htmlFor=""><p>Seleziona Specializzazione</p></label>
-          <select value={specialization}
-          onChange={(e) => setSpecialization(e.target.value)}
+          <select ref={specializationRef}
           >
-            {specialization.trim() &&  (
-              <p style={{color: isDescriptionValid ? "green" : "red"}}>
-                {isDescriptionValid ? "Descrizione effettuata" : `Deve avere tra 100 e 1000 caratteri ${description.trim().length}`}
-              </p>
-            )}
+           
             <option value="">Seleziona Specializzazione</option>
             <option value="Full Stack">Full Stack</option>
             <option value="Front End">Front End</option>
@@ -112,21 +116,21 @@ const isDescriptionValid = useMemo(() => {
 
           <label htmlFor="">Esperienza sul campo</label>
           <input type="number"
-            value={expirience}
-            onChange={(e) => setExpricience(e.target.value)}
+            ref={expirienceRef}
           />
-          {expirience.trim() && (
-            <p style={{color: is}}></p>
-          )}
+         
 <textarea
 value={description}
-onChange={(e) => setDescription(e.target.value)}
+onChange={(e) => setDescription(e.target.value)} 
 />
+{description.trim() && (
+  <p style={{color: isDescriptionValid ? "green" : "red"}}>
+    {isDescriptionValid ? "Descrizione valida" : "deve avere almeno 100 caratteri"}
+  </p>
+)}
+
 <button type="submit">Invia</button>   
         </form>
-
-     
-   
       </div>     
     </>
   )
