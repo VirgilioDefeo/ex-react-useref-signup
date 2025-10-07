@@ -1,0 +1,17 @@
+form{
+
+text-align: center;
+  width: 50%;
+  border-radius: 20px;
+ display: flex;
+ gap: 10px;
+  flex-direction: column;
+  
+}
+h1{
+  text-align: center;
+}
+
+textarea{
+  margin: 20px;
+}
